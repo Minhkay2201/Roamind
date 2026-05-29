@@ -644,11 +644,11 @@
         </section>
 
         <section id="edu" class="tab-content">
-            <h2 style="margin-bottom: 10px;">Roamind Safe-IQ Quiz</h2>
-            <p style="margin-bottom: 20px; font-size: 14px; color: #666;">Tích lũy kiến thức, tự tự tin xê dịch và nhận quà hấp dẫn!</p>
+            <h2 style="margin-bottom: 10px;">Đi sao cho khéo</h2>
+            <p style="margin-bottom: 20px; font-size: 14px; color: #666;">Tích lũy kiến thức, tự tự tin xê dịch!</p>
 
             <div class="quiz-hero-card">
-                <div class="mascot-lg">🧸</div>
+                <img src="https://lh3.googleusercontent.com/d/1tK78ipfn2hAt-mc8pyosrmjLTMZAW27z" alt="Mascot Cừu" class="mascot-lg" style="height: 80px; width: auto; object-fit: contain;">
                 <br>
                 <div class="streak-badge">🔥 DAILY STREAK: DAY 3</div>
                 <h3 style="color: var(--text-dark); margin-bottom: 15px;">Hãy hoàn thành Quiz hôm nay để tăng cường kiến thức bảo vệ bản thân!</h3>
@@ -663,83 +663,105 @@
             </div>
 
             <div class="gamification-grid">
-                <div class="card" style="margin-bottom: 0;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
-                        <h3 style="font-size: 16px;">BẢNG XẾP HẠNG</h3>
-                        <div style="background: #eee; border-radius: 15px; font-size: 12px; padding: 3px;">
-                            <span style="background: white; padding: 3px 10px; border-radius: 12px; font-weight: bold;">Bạn bè</span>
-                            <span style="padding: 3px 10px; color: #666;">Toàn cầu</span>
-                        </div>
-                    </div>
+    <!-- CARD BẢNG XẾP HẠNG -->
+    <div class="card" style="margin-bottom: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <h3 style="font-size: 16px;">BẢNG XẾP HẠNG</h3>
+            <div style="background: #eee; border-radius: 15px; font-size: 12px; padding: 3px; display: flex; cursor: pointer;">
+                <span id="tab-lb-friends" onclick="switchLeaderboard('friends')" style="background: white; padding: 3px 10px; border-radius: 12px; font-weight: bold; color: var(--text-dark); transition: 0.3s;">Bạn bè</span>
+                <span id="tab-lb-global" onclick="switchLeaderboard('global')" style="padding: 3px 10px; color: #666; border-radius: 12px; transition: 0.3s; font-weight: normal;">Toàn cầu</span>
+            </div>
+        </div>
 
-                    <div class="leaderboard-list">
-                        <div class="lb-item">
-                            <div class="lb-rank gold">1</div>
-                            <div style="font-size: 20px;">👧</div>
-                            <div class="lb-info">Mai Linh</div>
-                            <div class="lb-xp">1,250 XP</div>
-                        </div>
-                        <div class="lb-item current-user">
-                            <div class="lb-rank silver">2</div>
-                            <div style="font-size: 20px;">👩</div>
-                            <div class="lb-info">Bạn</div>
-                            <div class="lb-xp">980 XP</div>
-                        </div>
-                        <div class="lb-item">
-                            <div class="lb-rank bronze">3</div>
-                            <div style="font-size: 20px;">👦</div>
-                            <div class="lb-info">Trung Kiên</div>
-                            <div class="lb-xp">940 XP</div>
-                        </div>
-                        <div class="lb-item" style="opacity: 0.7;">
-                            <div class="lb-rank">4</div>
-                            <div style="font-size: 20px;">👩‍🦰</div>
-                            <div class="lb-info">Hà Anh</div>
-                            <div class="lb-xp">870 XP</div>
-                        </div>
-                    </div>
-                </div>
+        <!-- DANH SÁCH BẠN BÈ -->
+        <div id="list-lb-friends" class="leaderboard-list">
+            <div class="lb-item current-user">
+                <div class="lb-rank silver">1</div>
+                <div style="font-size: 20px;" id="lb-friend-avatar">👩</div>
+                <div class="lb-info" id="lb-friend-name">Bạn</div>
+                <div class="lb-xp">5,750 XP</div>
+            </div>
+            <div class="lb-item">
+                <div class="lb-rank gold">2</div>
+                <div style="font-size: 20px;">👧</div>
+                <div class="lb-info">Mai Linh</div>
+                <div class="lb-xp">2,480 XP</div>
+            </div>
+            <div class="lb-item">
+                <div class="lb-rank bronze">3</div>
+                <div style="font-size: 20px;">👦</div>
+                <div class="lb-info">Trung Kiên</div>
+                <div class="lb-xp">940 XP</div>
+            </div>
+            <div class="lb-item" style="opacity: 0.7;">
+                <div class="lb-rank">4</div>
+                <div style="font-size: 20px;">👩‍🦰</div>
+                <div class="lb-info">Hà Anh</div>
+                <div class="lb-xp">870 XP</div>
+            </div>
+        </div>
 
-                <div class="card" style="margin-bottom: 0;">
-                    <h3 style="font-size: 16px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">HỒ SƠ CỦA BẠN</h3>
-                    
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <div id="edu-avatar-display" style="width: 60px; height: 60px; background: var(--primary-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden;">👩</div>
-                        <div>
-                            <h3 id="edu-name-display" style="font-size: 18px; margin-bottom: 5px;">An</h3>
-                            <div style="display: flex; gap: 10px; align-items: baseline;">
-                                <span style="color: var(--primary-pink); font-size: 16px; font-weight: bold;">Lv. 5</span>
-                                <span style="font-size: 12px; color: #666; font-weight: bold;">Globetrotter</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="progress-container">
-                        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 5px;">
-                            <span>Tiến trình</span>
-                            <span id="xp-text">650 / 1000 XP</span>
-                        </div>
-                        <div class="progress-bar-bg">
-                            <div class="progress-bar-fill" id="xp-bar" style="width: 65%;"></div>
-                        </div>
-                    </div>
+        <!-- DANH SÁCH TOÀN CẦU -->
+        <div id="list-lb-global" class="leaderboard-list" style="display: none; max-height: 250px; overflow-y: auto; padding-right: 5px;">
+            <div class="lb-item"><div class="lb-rank gold">1</div><div style="font-size: 20px;">👑</div><div class="lb-info">Sarah Connor</div><div class="lb-xp">9,950 XP</div></div>
+            <div class="lb-item"><div class="lb-rank silver">2</div><div style="font-size: 20px;">😎</div><div class="lb-info">Alex Chen</div><div class="lb-xp">8,200 XP</div></div>
+            <div class="lb-item"><div class="lb-rank bronze">3</div><div style="font-size: 20px;">👩‍🦱</div><div class="lb-info">Ngọc Hân</div><div class="lb-xp">7,850 XP</div></div>
+            <div class="lb-item"><div class="lb-rank">4</div><div style="font-size: 20px;">🧔</div><div class="lb-info">John Doe</div><div class="lb-xp">7,100 XP</div></div>
+            <div class="lb-item"><div class="lb-rank">5</div><div style="font-size: 20px;">👱‍♀️</div><div class="lb-info">Elena</div><div class="lb-xp">6,540 XP</div></div>
+            <div class="lb-item"><div class="lb-rank">6</div><div style="font-size: 20px;">👨‍🦰</div><div class="lb-info">Minh Trí</div><div class="lb-xp">6,200 XP</div></div>
+            <div class="lb-item"><div class="lb-rank">7</div><div style="font-size: 20px;">👵</div><div class="lb-info">Sophia</div><div class="lb-xp">5,900 XP</div></div>
+            <div class="lb-item current-user" style="border: 2px dashed #91d5ff;">
+                <div class="lb-rank" style="font-size: 14px;">8</div>
+                <div style="font-size: 20px;" id="lb-global-avatar">👩</div>
+                <div class="lb-info" id="lb-global-name">Bạn</div>
+                <div class="lb-xp" id="lb-global-xp">5,750 XP</div>
+            </div>
+            <div class="lb-item"><div class="lb-rank">9</div><div style="font-size: 20px;">👩‍🎤</div><div class="lb-info">Lily</div><div class="lb-xp">5,600 XP</div></div>
+            <div class="lb-item"><div class="lb-rank">10</div><div style="font-size: 20px;">👨‍🚀</div><div class="lb-info">Tom H.</div><div class="lb-xp">5,420 XP</div></div>
+        </div>
+    </div>
 
-                    <div class="stats-row">
-                        <div class="stat-item">
-                            <h4 id="stat-quiz-done">32</h4>
-                            <p>Quiz đã làm</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4>87%</h4>
-                            <p>Tỉ lệ đúng</p>
-                        </div>
-                        <div class="stat-item">
-                            <h4 style="color: #ff4d4f;">3</h4>
-                            <p>Chuỗi ngày</p>
-                        </div>
-                    </div>
+    <!-- CARD HỒ SƠ CỦA BẠN -->
+    <div class="card" style="margin-bottom: 0;">
+        <h3 style="font-size: 16px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">HỒ SƠ CỦA BẠN</h3>
+        
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+            <div id="edu-avatar-display" style="width: 60px; height: 60px; background: var(--primary-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; overflow: hidden;">👩</div>
+            <div>
+                <h3 id="edu-name-display" style="font-size: 18px; margin-bottom: 5px;">An</h3>
+                <div style="display: flex; gap: 10px; align-items: baseline;">
+                    <span style="color: var(--primary-pink); font-size: 16px; font-weight: bold;">Lv. 5</span>
+                    <span style="font-size: 12px; color: #666; font-weight: bold;">Globetrotter</span>
                 </div>
             </div>
+        </div>
+        
+        <div class="progress-container">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-bottom: 5px;">
+                <span>Tiến trình</span>
+                <span id="xp-text">5,750 / 10,000 XP</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="xp-bar" style="width: 65%;"></div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <h4 id="stat-quiz-done">32</h4>
+                <p>Quiz đã làm</p>
+            </div>
+            <div class="stat-item">
+                <h4>87%</h4>
+                <p>Tỉ lệ đúng</p>
+            </div>
+            <div class="stat-item">
+                <h4 style="color: #ff4d4f;">3</h4>
+                <p>Chuỗi ngày</p>
+            </div>
+        </div>
+    </div>
+</div>
 
             <div class="card badge-collection">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
@@ -847,7 +869,7 @@
     <div id="chat-popup" class="chat-popup">
         <div class="chat-header">
             <div class="chat-header-info">
-                <div class="chat-avatar">🧸</div>
+                <div class="chat-avatar"><img src="https://lh3.googleusercontent.com/d/1tK78ipfn2hAt-mc8pyosrmjLTMZAW27z" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
                 <strong style="font-size: 15px;">Roamind Bot</strong>
             </div>
             <button class="chat-close-btn" onclick="closeChat()">&times;</button>
@@ -1073,12 +1095,24 @@
         function syncProfileData() {
             const currentName = document.getElementById('display-name').innerText;
             const currentAvatarHTML = document.getElementById('avatar-preview').innerHTML;
+            
             const eduNameDisplay = document.getElementById('edu-name-display');
             const eduAvatarDisplay = document.getElementById('edu-avatar-display');
+            
             if (eduNameDisplay) eduNameDisplay.innerText = currentName;
             if (eduAvatarDisplay) eduAvatarDisplay.innerHTML = currentAvatarHTML;
-            const lbCurrentUser = document.querySelector('.lb-item.current-user .lb-info');
-            if (lbCurrentUser) lbCurrentUser.innerText = currentName + ' (Bạn)';
+            
+            // Cập nhật tên và avatar cho Bảng Bạn bè
+            const lbFriendName = document.getElementById('lb-friend-name');
+            const lbFriendAvatar = document.getElementById('lb-friend-avatar');
+            if (lbFriendName) lbFriendName.innerText = currentName + ' (Bạn)';
+            if (lbFriendAvatar) lbFriendAvatar.innerHTML = currentAvatarHTML;
+
+            // Cập nhật tên và avatar cho Bảng Toàn cầu
+            const lbGlobalName = document.getElementById('lb-global-name');
+            const lbGlobalAvatar = document.getElementById('lb-global-avatar');
+            if (lbGlobalName) lbGlobalName.innerText = currentName + ' (Bạn)';
+            if (lbGlobalAvatar) lbGlobalAvatar.innerHTML = currentAvatarHTML;
         }
         function toggleContactList() {
             const contactList = document.getElementById('profile-contact-list');
@@ -1361,6 +1395,42 @@
             }
         }
 
+        // --- CHUYỂN ĐỔI BẢNG XẾP HẠNG ---
+        function switchLeaderboard(tab) {
+            const tabFriends = document.getElementById('tab-lb-friends');
+            const tabGlobal = document.getElementById('tab-lb-global');
+            const listFriends = document.getElementById('list-lb-friends');
+            const listGlobal = document.getElementById('list-lb-global');
+
+            if (tab === 'friends') {
+                // Đổi style nút bấm
+                tabFriends.style.background = 'white';
+                tabFriends.style.fontWeight = 'bold';
+                tabFriends.style.color = 'var(--text-dark)';
+                
+                tabGlobal.style.background = 'transparent';
+                tabGlobal.style.fontWeight = 'normal';
+                tabGlobal.style.color = '#666';
+
+                // Ẩn/Hiện danh sách
+                listFriends.style.display = 'flex';
+                listGlobal.style.display = 'none';
+            } else {
+                // Đổi style nút bấm
+                tabGlobal.style.background = 'white';
+                tabGlobal.style.fontWeight = 'bold';
+                tabGlobal.style.color = 'var(--text-dark)';
+                
+                tabFriends.style.background = 'transparent';
+                tabFriends.style.fontWeight = 'normal';
+                tabFriends.style.color = '#666';
+
+                // Ẩn/Hiện danh sách
+                listFriends.style.display = 'none';
+                listGlobal.style.display = 'flex';
+            }
+        }
+
         window.onload = function() {
             syncProfileContacts();
             syncProfileData(); 
@@ -1395,7 +1465,7 @@
             </div>
 
             <div class="ad-modal" id="mid-ad-modal">
-                <div style="font-size: 50px; margin-bottom: 10px;">🧸</div>
+                <img src="https://lh3.googleusercontent.com/d/1tK78ipfn2hAt-mc8pyosrmjLTMZAW27z" alt="Mascot Cừu" style="height: 60px; width: auto; margin-bottom: 10px; animation: bounce 2s infinite ease-in-out;">
                 <h3 style="margin-bottom: 10px;">Bạn đã hoàn thành 5 câu hỏi!</h3>
                 <p style="font-size: 14px; color: #ccc;">Đang tải câu tiếp theo...</p>
                 <div style="width: 100%; height: 150px; background: #333; margin: 20px 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px dashed #555;">
