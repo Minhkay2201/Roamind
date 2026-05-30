@@ -1220,6 +1220,11 @@
             score = 0;
             hasShownMidAd = false;
             
+            if (autoResumeTimeout) {
+                clearTimeout(autoResumeTimeout);
+                autoResumeTimeout = null;
+            }
+            
             document.getElementById('quiz-overlay').style.display = 'flex';
             document.getElementById('quiz-content').style.display = 'block';
             document.getElementById('mid-ad-modal').style.display = 'none';
@@ -1323,6 +1328,8 @@
         }
 
         // --- 4. HỆ THỐNG QUẢNG CÁO GIAO DIỆN (SIMULATION) ---
+        let autoResumeTimeout = null; 
+
         function showMidAd() {
             hasShownMidAd = true;
             document.getElementById('quiz-content').style.display = 'none';
@@ -1342,10 +1349,24 @@
                 } else {
                     clearInterval(adInterval);
                     timerEl.innerText = "";
-                    skipBtn.style.display = 'block'; 
-                    setTimeout(resumeQuiz, 2000); 
+                    skipBtn.style.display = 'block';
+                    
+                    // SỬA LỖI: Lưu lại timeout vào biến để có thể huỷ
+                    autoResumeTimeout = setTimeout(resumeQuiz, 2000); 
                 }
             }, 1000);
+        }
+
+        function resumeQuiz() {
+            // SỬA LỖI: Nếu người dùng tự bấm "Bỏ qua", hãy xoá lệnh tự động chuyển
+            if (autoResumeTimeout) {
+                clearTimeout(autoResumeTimeout);
+                autoResumeTimeout = null;
+            }
+            
+            document.getElementById('mid-ad-modal').style.display = 'none';
+            document.getElementById('quiz-content').style.display = 'block';
+            loadQuestion();
         }
 
         function resumeQuiz() {
@@ -1377,7 +1398,7 @@
             quizDoneEl.innerText = quizDoneCount + 1;
             
             xpBarFillEl.style.width = "75%"; 
-            xpTextEl.innerText = "680 / 1000 XP"; 
+            xpTextEl.innerText = "5,780 / 10,000 XP"; 
 
             // 2. MỞ KHÓA HUY HIỆU ĐỘC HÀNH (UI Update)
             const badgeSafe = document.getElementById('badge-solo-safe');
